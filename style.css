@@ -890,6 +890,31 @@ img {
   color: var(--accent);
 }
 
+.ledger-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 0.9rem;
+}
+
+.ledger-footer .tag-list.compact {
+  margin-top: 0;
+}
+
+.cert-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cert-id-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+
 /* --------------------------------------------------------------------------
    Skills Specification Table & Education
    -------------------------------------------------------------------------- */
@@ -1294,6 +1319,86 @@ img {
 }
 
 /* --------------------------------------------------------------------------
+   Certificate Viewer Modal
+   -------------------------------------------------------------------------- */
+.cert-modal-box {
+  max-width: 880px;
+}
+
+.cert-tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.cert-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  padding: 0.75rem 1.25rem;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  border-bottom: 2px solid transparent;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.cert-tab + .cert-tab {
+  border-left: 1px solid var(--border);
+}
+
+.cert-tab:hover {
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.cert-tab.active {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+  background-color: var(--surface-subtle);
+}
+
+.cert-tab-sub {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+
+.cert-stage {
+  padding: 1.5rem;
+  background-color: var(--surface-subtle);
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cert-img {
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: #ffffff;
+}
+
+.cert-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid var(--border);
+  background-color: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-2);
+}
+
+/* --------------------------------------------------------------------------
    Toast
    -------------------------------------------------------------------------- */
 .toast {
@@ -1410,5 +1515,18 @@ img {
   .res-top {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .cert-tabs-bar {
+    grid-template-columns: 1fr;
+  }
+  .cert-tab + .cert-tab {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+  .cert-stage {
+    padding: 0.75rem;
+  }
+  .cert-meta-bar {
+    padding: 0.75rem 1rem;
   }
 }

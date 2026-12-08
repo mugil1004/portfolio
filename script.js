@@ -117,12 +117,113 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && resumeModal && resumeModal.classList.contains('active')) {
-      closeResume();
+    if (e.key === 'Escape') {
+      if (resumeModal && resumeModal.classList.contains('active')) closeResume();
+      if (certModal && certModal.classList.contains('active')) closeCert();
+    }
+    if (certModal && certModal.classList.contains('active')) {
+      if (e.key === 'ArrowRight') renderCert('pantech');
+      if (e.key === 'ArrowLeft') renderCert('logirtha');
     }
   });
   if (printResumeBtn) {
     printResumeBtn.addEventListener('click', () => window.print());
+  }
+
+  // Certificate Modal
+  const CERTS = {
+    logirtha: {
+      title: 'Python Development Intern — Certificate',
+      sub: 'Logirtha Technologies Private Limited · Hybrid (30 Days)',
+      src: 'cert-logirtha.png',
+      alt: 'Logirtha Technologies Private Limited Internship Completion Certificate for Mugilarasan K',
+      issuer: 'Issuer: Logirtha Technologies Private Limited',
+      id: 'Cert No: LT2025IN0431',
+      dates: 'Duration: 24 Jun 2026 – 23 Jul 2026',
+      verifyUrl: 'https://logirtha.com/internship/verification/?id=LT2025IN0431'
+    },
+    pantech: {
+      title: 'Python Full Stack Intern — Certificate',
+      sub: 'Pantech e Learning Pvt. Ltd. · Chennai',
+      src: 'cert-pantech.jpg',
+      alt: 'Pantech e Learning Pvt. Ltd. Internship Certificate for Mugilarasan K',
+      issuer: 'Issuer: Pantech e Learning Pvt. Ltd.',
+      id: 'Cert No: PANCH26-INV00415',
+      dates: 'Duration: 16 Jul 2025 – 30 Jul 2025',
+      verifyUrl: ''
+    }
+  };
+
+  const certModal = document.getElementById('certModal');
+  const certModalTitle = document.getElementById('certModalTitle');
+  const certModalSub = document.getElementById('certModalSub');
+  const certModalImg = document.getElementById('certModalImg');
+  const certVerifyLink = document.getElementById('certVerifyLink');
+  const certMetaIssuer = document.getElementById('certMetaIssuer');
+  const certMetaId = document.getElementById('certMetaId');
+  const certMetaDates = document.getElementById('certMetaDates');
+  const closeCertBtn = document.getElementById('closeCertBtn');
+  const certTabs = document.querySelectorAll('[data-cert-tab]');
+
+  function renderCert(key) {
+    const cert = CERTS[key];
+    if (!cert) return;
+    if (certModalTitle) certModalTitle.textContent = cert.title;
+    if (certModalSub) certModalSub.textContent = cert.sub;
+    if (certModalImg) {
+      certModalImg.src = cert.src;
+      certModalImg.alt = cert.alt;
+    }
+    if (certMetaIssuer) certMetaIssuer.textContent = cert.issuer;
+    if (certMetaId) certMetaId.textContent = cert.id;
+    if (certMetaDates) certMetaDates.textContent = cert.dates;
+    if (certVerifyLink) {
+      if (cert.verifyUrl) {
+        certVerifyLink.href = cert.verifyUrl;
+        certVerifyLink.style.display = 'inline-flex';
+      } else {
+        certVerifyLink.style.display = 'none';
+      }
+    }
+    certTabs.forEach((tab) => {
+      const isMatch = tab.getAttribute('data-cert-tab') === key;
+      tab.classList.toggle('active', isMatch);
+      tab.setAttribute('aria-selected', String(isMatch));
+    });
+  }
+
+  function openCert(key) {
+    if (!certModal) return;
+    renderCert(key);
+    certModal.classList.add('active');
+    certModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCert() {
+    if (!certModal) return;
+    certModal.classList.remove('active');
+    certModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.cert-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openCert(btn.getAttribute('data-cert') || 'logirtha');
+    });
+  });
+
+  certTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      renderCert(tab.getAttribute('data-cert-tab'));
+    });
+  });
+
+  if (closeCertBtn) closeCertBtn.addEventListener('click', closeCert);
+  if (certModal) {
+    certModal.addEventListener('click', (e) => {
+      if (e.target === certModal) closeCert();
+    });
   }
 
   // Footer Year

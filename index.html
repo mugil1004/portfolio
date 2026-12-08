@@ -253,6 +253,13 @@
             <span class="section-index">02 / EXPERIENCE</span>
             <h2 class="section-title">Internships</h2>
           </div>
+          <button type="button" class="btn btn-secondary btn-sm cert-trigger" data-cert="logirtha">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="btn-svg" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+              <path d="M8 21l4-3 4 3v-3H8v3z"></path>
+            </svg>
+            <span>Certificates (2)</span>
+          </button>
         </div>
 
         <div class="ledger">
@@ -270,12 +277,18 @@
                 <li>Applied object-oriented programming (classes, inheritance, encapsulation, polymorphism), data structures, and exception handling to solve coding problems.</li>
                 <li>Practiced database connectivity (connections, query execution) and Git version control through mentor-guided projects.</li>
               </ul>
-              <div class="tag-list compact">
-                <span>Python</span>
-                <span>OOP</span>
-                <span>Data Structures</span>
-                <span>Exception Handling</span>
-                <span>Database Connectivity</span>
+              <div class="ledger-footer">
+                <div class="tag-list compact">
+                  <span>Python</span>
+                  <span>OOP</span>
+                  <span>Data Structures</span>
+                  <span>Exception Handling</span>
+                  <span>Database Connectivity</span>
+                </div>
+                <div class="cert-actions">
+                  <span class="cert-id-label">ID: LT2025IN0431</span>
+                  <button type="button" class="btn btn-ghost btn-xs cert-trigger" data-cert="logirtha">View Certificate</button>
+                </div>
               </div>
             </div>
           </article>
@@ -288,18 +301,24 @@
             <div class="ledger-right">
               <div class="ledger-role-head">
                 <h3>Full Stack Development Intern</h3>
-                <span class="ledger-org">Pan tech</span>
+                <span class="ledger-org">Pan tech (Pantech e Learning Pvt. Ltd.)</span>
               </div>
               <ul class="ledger-bullets">
                 <li>Gained hands-on exposure to front-end interfaces, back-end logic, and relational database integration.</li>
                 <li>Built and connected user-facing features with server-side APIs and persistent data storage under mentor guidance.</li>
               </ul>
-              <div class="tag-list compact">
-                <span>Full Stack</span>
-                <span>Frontend UI</span>
-                <span>REST APIs</span>
-                <span>Backend Logic</span>
-                <span>Database Integration</span>
+              <div class="ledger-footer">
+                <div class="tag-list compact">
+                  <span>Full Stack</span>
+                  <span>Frontend UI</span>
+                  <span>REST APIs</span>
+                  <span>Backend Logic</span>
+                  <span>Database Integration</span>
+                </div>
+                <div class="cert-actions">
+                  <span class="cert-id-label">ID: PANCH26-INV00415</span>
+                  <button type="button" class="btn btn-ghost btn-xs cert-trigger" data-cert="pantech">View Certificate</button>
+                </div>
               </div>
             </div>
           </article>
@@ -563,6 +582,43 @@
             </ul>
           </div>
         </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate Viewer Modal -->
+  <div class="modal-backdrop" id="certModal" aria-hidden="true" role="dialog" aria-labelledby="certModalTitle">
+    <div class="modal-box cert-modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="certModalTitle">Internship Certificate</h3>
+          <span class="modal-sub" id="certModalSub">Certificate details</span>
+        </div>
+        <div class="modal-actions">
+          <a id="certVerifyLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="display: none;">Verify Online &nearr;</a>
+          <button class="close-modal-btn" id="closeCertBtn" type="button" aria-label="Close certificate modal">&times;</button>
+        </div>
+      </div>
+
+      <div class="cert-tabs-bar" role="tablist" aria-label="Select certificate">
+        <button type="button" class="cert-tab active" role="tab" data-cert-tab="logirtha" aria-selected="true">
+          <span>Logirtha Technologies</span>
+          <span class="cert-tab-sub">Python Development</span>
+        </button>
+        <button type="button" class="cert-tab" role="tab" data-cert-tab="pantech" aria-selected="false">
+          <span>Pantech e Learning</span>
+          <span class="cert-tab-sub">Python Full Stack</span>
+        </button>
+      </div>
+
+      <div class="cert-stage">
+        <img id="certModalImg" src="cert-logirtha.png" alt="Internship completion certificate" class="cert-img" />
+      </div>
+
+      <div class="cert-meta-bar">
+        <span id="certMetaIssuer">Issuer: Logirtha Technologies Private Limited</span>
+        <span id="certMetaId">Cert No: LT2025IN0431</span>
+        <span id="certMetaDates">Duration: 24 Jun 2026 &ndash; 23 Jul 2026</span>
       </div>
     </div>
   </div>
