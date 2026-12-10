@@ -686,6 +686,68 @@ img {
   font-weight: 700;
 }
 
+.sc-portals-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.sc-portals-row span {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #cbd5e1;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 5px;
+  padding: 5px 4px;
+}
+
+.sc-chart-bars {
+  height: 68px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 10px 4px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+}
+
+.sc-chart-bars span {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  background: var(--grad-main);
+}
+
+.sc-diff-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.sc-diff {
+  padding: 6px 8px;
+  border-radius: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-diff.add {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border-left: 2.5px solid #10b981;
+}
+
+.sc-diff.warn {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  border-left: 2.5px solid #f59e0b;
+}
+
 .sc-file {
   display: flex;
   align-items: center;
