@@ -1,28 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const root = document.documentElement;
-  const themeToggle = document.getElementById('themeToggle');
-  const savedTheme = localStorage.getItem('portfolio_theme') || 'light';
-  root.setAttribute('data-theme', savedTheme);
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      localStorage.setItem('portfolio_theme', next);
-    });
-  }
-
   // Mobile Menu
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-  const navMenu = document.getElementById('navMenu');
-  if (mobileMenuBtn && navMenu) {
+  const navLinks = document.getElementById('navLinks');
+  if (mobileMenuBtn && navLinks) {
     mobileMenuBtn.addEventListener('click', () => {
-      const open = navMenu.classList.toggle('open');
-      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      const isOpen = navLinks.classList.toggle('open');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
     });
-    navMenu.querySelectorAll('a').forEach((link) => {
+    navLinks.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
+        navLinks.classList.remove('open');
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
       });
     });
@@ -31,27 +18,27 @@ document.addEventListener('DOMContentLoaded', () => {
   // Scroll Spy
   const sections = document.querySelectorAll('main section[id]');
   window.addEventListener('scroll', () => {
-    const y = window.scrollY + 120;
+    const y = window.scrollY + 130;
     sections.forEach((sec) => {
       const id = sec.getAttribute('id');
-      const link = document.querySelector(`.nav-menu a[href="#${id}"]`);
+      const link = document.querySelector(`.nav-links a[href="#${id}"]`);
       if (!link) return;
-      const inView = y >= sec.offsetTop && y < sec.offsetTop + sec.offsetHeight;
-      link.classList.toggle('active', inView);
+      const active = y >= sec.offsetTop && y < sec.offsetTop + sec.offsetHeight;
+      link.classList.toggle('active', active);
     });
   }, { passive: true });
 
-  // Project Filters
-  const filterChips = document.querySelectorAll('.filter-chip');
-  const projectCards = document.querySelectorAll('.project-card');
-  filterChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      filterChips.forEach((c) => c.classList.remove('active'));
-      chip.classList.add('active');
-      const target = chip.getAttribute('data-filter');
-      projectCards.forEach((card) => {
-        const match = target === 'all' || card.getAttribute('data-category') === target;
-        card.style.display = match ? 'flex' : 'none';
+  // Portfolio Filter Tabs
+  const filterBtns = document.querySelectorAll('.p-filter');
+  const projectRows = document.querySelectorAll('.zigzag-row');
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.getAttribute('data-filter');
+      projectRows.forEach((row) => {
+        const show = target === 'all' || row.getAttribute('data-category') === target;
+        row.style.display = show ? 'grid' : 'none';
       });
     });
   });
@@ -67,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toastTimer = setTimeout(() => toastBox.classList.remove('show'), 2600);
   }
 
-  // Copy Triggers
+  // Copy to Clipboard
   document.querySelectorAll('.copy-trigger').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const value = btn.getAttribute('data-copy');
@@ -86,11 +73,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Contact Form
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cName')?.value.trim() || '';
+      const email = document.getElementById('cEmail')?.value.trim() || '';
+      const message = document.getElementById('cMessage')?.value.trim() || '';
+
+      if (!name || !email || !message) {
+        showToast('Please fill in Name, Email, and Message.');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Please enter a valid email address.');
+        return;
+      }
+
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`${message}\n\n---\nFrom: ${name}\nEmail: ${email}`);
+      showToast('Opening your email app...');
+      setTimeout(() => {
+        window.location.href = `mailto:kmukilan885@gmail.com?subject=${subject}&body=${body}`;
+        contactForm.reset();
+      }, 450);
+    });
+  }
+
   // Resume Modal
   const resumeModal = document.getElementById('resumeModal');
-  const openBtns = [
+  const openResumeBtns = [
     document.getElementById('openResumeBtn'),
-    document.getElementById('openResumeNavBtn')
+    document.getElementById('heroResumeBtn')
   ].filter(Boolean);
   const closeResumeBtn = document.getElementById('closeResumeBtn');
   const printResumeBtn = document.getElementById('printResumeBtn');
@@ -109,23 +124,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = '';
   }
 
-  openBtns.forEach((b) => b.addEventListener('click', openResume));
+  openResumeBtns.forEach((b) => b.addEventListener('click', openResume));
   if (closeResumeBtn) closeResumeBtn.addEventListener('click', closeResume);
   if (resumeModal) {
     resumeModal.addEventListener('click', (e) => {
       if (e.target === resumeModal) closeResume();
     });
   }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (resumeModal && resumeModal.classList.contains('active')) closeResume();
-      if (certModal && certModal.classList.contains('active')) closeCert();
-    }
-    if (certModal && certModal.classList.contains('active')) {
-      if (e.key === 'ArrowRight') renderCert('pantech');
-      if (e.key === 'ArrowLeft') renderCert('logirtha');
-    }
-  });
   if (printResumeBtn) {
     printResumeBtn.addEventListener('click', () => window.print());
   }
@@ -186,9 +191,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
     certTabs.forEach((tab) => {
-      const isMatch = tab.getAttribute('data-cert-tab') === key;
-      tab.classList.toggle('active', isMatch);
-      tab.setAttribute('aria-selected', String(isMatch));
+      const match = tab.getAttribute('data-cert-tab') === key;
+      tab.classList.toggle('active', match);
+      tab.setAttribute('aria-selected', String(match));
     });
   }
 
@@ -225,6 +230,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.target === certModal) closeCert();
     });
   }
+
+  // Shared Keyboard Shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (resumeModal && resumeModal.classList.contains('active')) closeResume();
+      if (certModal && certModal.classList.contains('active')) closeCert();
+    }
+    if (certModal && certModal.classList.contains('active')) {
+      if (e.key === 'ArrowRight') renderCert('pantech');
+      if (e.key === 'ArrowLeft') renderCert('logirtha');
+    }
+  });
 
   // Footer Year
   const yearEl = document.getElementById('currentYear');
