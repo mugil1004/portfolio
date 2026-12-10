@@ -3,272 +3,609 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mugilarasan K — Java &amp; Software Developer</title>
-  <meta name="description" content="Portfolio of Mugilarasan K — Computer Science Engineering student (B.E. 2027, AAMEC) seeking an entry-level Java Developer role. Strong in Java, SQL/MySQL, OOP, React Native, and Full Stack development." />
-  <meta property="og:title" content="Mugilarasan K — Software Developer Portfolio" />
-  <meta property="og:description" content="Java &amp; Full Stack Software Developer portfolio featuring projects, internships, verified certificates, and resume." />
+  <title>Mugilarasan K | Java &amp; Full Stack Software Developer</title>
+  <meta name="description" content="Portfolio of Mugilarasan K — B.E. Computer Science Engineering student (2027, CGPA 7.89/10) at AAMEC seeking an entry-level Java Developer role. Explore SafePaws AI, Influencer Connect, AI-Powered Code Review Assistant, internships, and verified certificates." />
+  <meta name="keywords" content="Mugilarasan K, Java Developer, Software Developer, Full Stack Developer, Portfolio, MySQL, React Native, FastAPI, Flask, AAMEC, Thanjavur" />
+  <meta name="author" content="Mugilarasan K" />
+  <meta name="theme-color" content="#080B14" />
+
+  <meta property="og:title" content="Mugilarasan K | Java &amp; Software Developer Portfolio" />
+  <meta property="og:description" content="Interactive 3D developer portfolio featuring SafePaws AI, Influencer Connect, AI-Powered Code Review Assistant, verified internships, and downloadable resume." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mugil1004.github.io/portfolio/" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Header / Navigation -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-inner">
-      <a href="#home" class="brand-mark" aria-label="Mugilarasan K Home">
-        <svg viewBox="0 0 44 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="brand-svg" aria-hidden="true">
-          <path d="M4 30V7L14 19L24 7V30" stroke="url(#mkGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M29 7V30M29 19L40 7M33 15.5L40 30" stroke="url(#mkGrad)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-          <defs>
-            <linearGradient id="mkGrad" x1="4" y1="6" x2="40" y2="30" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#38BDF8" />
-              <stop offset="1" stop-color="#6366F1" />
-            </linearGradient>
-          </defs>
-        </svg>
+  <!-- Subtle Animated 3D Particle Canvas & Ambient Lighting -->
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-lights" aria-hidden="true">
+    <span class="light-orb orb-blue"></span>
+    <span class="light-orb orb-purple"></span>
+  </div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Floating Glassmorphism Navigation Bar -->
+  <header class="navbar-wrap" id="navbar">
+    <div class="navbar-glass">
+      <a href="#home" class="brand" aria-label="Mugilarasan K Home">
+        <span class="brand-badge" aria-hidden="true">MK</span>
+        <span class="brand-name">MUGILARASAN K</span>
       </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
-        <a href="#home" class="nav-link active">HOME</a>
-        <a href="#about" class="nav-link">ABOUT ME</a>
-        <a href="#portfolio" class="nav-link">PORTFOLIO</a>
-        <a href="#services" class="nav-link">SERVICES</a>
-        <a href="#experience" class="nav-link">EXPERIENCE</a>
-        <a href="#contact" class="btn btn-grad nav-contact-btn">CONTACT</a>
+      <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
-      <button id="mobileMenuBtn" class="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="nav-actions">
+        <a href="Mugilarasan_K_Resume.pdf" download="Mugilarasan_K_Resume.pdf" class="btn btn-primary btn-sm nav-resume-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-ico" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Download Resume</span>
+        </a>
+        <button id="mobileMenuBtn" class="mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
     <!-- HERO SECTION -->
     <section class="hero-section" id="home">
-      <div class="hero-watermark" aria-hidden="true">DEVELOPER</div>
-      <div class="container hero-inner">
-        <div class="hero-content">
-          <p class="hero-eyebrow">I&rsquo;m a</p>
-          <h1 class="hero-title">
-            JAVA &amp;<br />
-            SOFTWARE<br />
-            DEVELOPER<span class="title-dot" aria-hidden="true"></span>
-          </h1>
-          <p class="hero-subtitle">
-            Mugilarasan K &middot; B.E. CSE (&rsquo;27) &middot; CGPA 7.89/10 &middot; Thanjavur, Tamil Nadu
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="availability-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>AVAILABLE FOR OPPORTUNITIES</span>
+          </div>
+
+          <p class="hero-hello">HELLO, I&rsquo;M</p>
+          <h1 class="hero-name">MUGILARASAN K</h1>
+
+          <div class="hero-roles" aria-live="polite">
+            <span class="role-bracket" aria-hidden="true">&gt;_</span>
+            <span id="roleRotator" class="role-text">Java Developer</span>
+            <span class="role-caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-intro">
+            Computer Science Engineering student (B.E., 2027) at Anjalai Ammal Mahalingam Engineering College seeking an entry-level Java Developer role, with strong foundations in Java, object-oriented programming, data structures, and SQL/MySQL&mdash;backed by real-world internship and full-stack project experience.
           </p>
-          <div class="hero-cta">
-            <a href="#portfolio" class="btn btn-grad btn-lg">Previous Projects</a>
-            <button type="button" id="heroResumeBtn" class="btn btn-outline-cyan btn-lg">View Resume</button>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary">
+              <span>VIEW PROJECTS</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-ico" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="Mugilarasan_K_Resume.pdf" download="Mugilarasan_K_Resume.pdf" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-ico" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>DOWNLOAD RESUME</span>
+            </a>
+            <button type="button" id="openResumeHeroBtn" class="btn btn-secondary">
+              <span>PREVIEW RESUME</span>
+            </button>
+          </div>
+
+          <div class="hero-social-row">
+            <a href="https://github.com/mugil1004" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="GitHub profile">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>github.com/mugil1004</span>
+            </a>
+            <a href="https://linkedin.com/in/mugilarasan-k-3256763a5" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="LinkedIn profile">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Interactive 3D Hero Stage -->
+        <div class="hero-right">
+          <div class="hero-3d-stage" id="heroStage">
+            <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+            <div class="ring-orbit ring-outer" aria-hidden="true"></div>
+            <div class="ring-orbit ring-inner" aria-hidden="true"></div>
+
+            <div class="hero-avatar-card" data-parallax="18">
+              <img src="profile.jpg" alt="Mugilarasan K" class="hero-avatar-img" width="440" height="489" />
+              <div class="avatar-overlay">
+                <span class="mono-tag">B.E. CSE &rsquo;27</span>
+                <span class="mono-tag accent">CGPA 7.89</span>
+              </div>
+            </div>
+
+            <!-- Floating Technology Icons -->
+            <div class="float-tech ft-java" data-parallax="26" title="Java">
+              <span class="ft-glyph">JV</span>
+              <span>Java</span>
+            </div>
+            <div class="float-tech ft-react" data-parallax="-22" title="React &amp; React Native">
+              <span class="ft-glyph">RN</span>
+              <span>React</span>
+            </div>
+            <div class="float-tech ft-sql" data-parallax="20" title="MySQL">
+              <span class="ft-glyph">SQL</span>
+              <span>MySQL</span>
+            </div>
+            <div class="float-tech ft-ts" data-parallax="-18" title="TypeScript">
+              <span class="ft-glyph">TS</span>
+              <span>TypeScript</span>
+            </div>
+            <div class="float-tech ft-gh" data-parallax="14" title="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="ft-svg" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub</span>
+            </div>
+
+            <!-- Floating Glass Cards -->
+            <div class="glass-chip gc-top" data-parallax="-14">
+              <span class="gc-dot"></span>
+              <span>OOP &middot; DSA &middot; REST APIs</span>
+            </div>
+            <div class="glass-chip gc-bottom" data-parallax="16">
+              <span class="gc-label">Thanjavur, Tamil Nadu</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT ME SECTION -->
-    <section class="section about-section" id="about">
-      <div class="container about-grid">
-        <div class="about-photo-col">
-          <div class="offset-frame photo-offset">
-            <div class="frame-outline" aria-hidden="true"></div>
-            <img src="profile.jpg" alt="Mugilarasan K portrait" class="about-portrait" width="440" height="489" />
-          </div>
-        </div>
-
-        <div class="about-copy-col">
-          <h2 class="sec-heading left">ABOUT ME</h2>
-          <p class="about-text">
-            Computer Science Engineering student (B.E., 2027 &middot; <strong>CGPA: 7.89/10</strong>) at <strong>Anjalai Ammal Mahalingam Engineering College (AAMEC)</strong> seeking an entry-level Java Developer role, with foundations in Java, object-oriented programming, data structures, and SQL/MySQL.
-          </p>
-          <p class="about-text">
-            Gained practical exposure to backend logic, database connectivity, and REST API integration through backend and Full Stack Development internships, and built multi-portal web, mobile, and AI-assisted developer tools.
-          </p>
-
-          <div class="about-actions">
-            <a href="#contact" class="btn btn-grad">HIRE ME</a>
-            <button type="button" id="openResumeBtn" class="btn btn-outline-cyan">RESUME</button>
-            <a href="Mugilarasan_K_Resume.pdf" download="Mugilarasan_K_Resume.pdf" class="btn btn-subtle">DOWNLOAD PDF</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PORTFOLIO SECTION (Alternating Zig-Zag) -->
-    <section class="section portfolio-section" id="portfolio">
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
       <div class="container">
-        <h2 class="sec-heading center">PORTFOLIO</h2>
-
-        <div class="portfolio-filters" role="group" aria-label="Filter projects">
-          <button type="button" class="p-filter active" data-filter="all">All Projects (3)</button>
-          <button type="button" class="p-filter" data-filter="mobile">Mobile App</button>
-          <button type="button" class="p-filter" data-filter="web">Web &amp; AI</button>
+        <div class="section-header reveal">
+          <span class="section-kicker">01 // ABOUT ME</span>
+          <h2 class="section-title">Engineering Foundation &amp; Background</h2>
         </div>
 
-        <div class="zigzag-list">
-          <!-- Project 1: SafePaws AI (Text Left, Mockup Right) -->
-          <article class="zigzag-row" data-category="mobile">
-            <div class="zigzag-text">
-              <span class="project-kicker">PROJECT 1 &middot; MOBILE PLATFORM</span>
-              <h3 class="project-title">SafePaws AI</h3>
-              <p class="project-sub">Street Dog Conflict Prevention &amp; Animal Welfare App</p>
-              <p class="project-desc">
-                Developed an Android-focused mobile platform with role-based workflows for Public, NGO, Vet, and Admin users, including GPS-tagged incident and bite-hotspot reporting. Implemented real-time rescue, adoption, and vaccination tracking using Cloud Firestore, Firebase Authentication, and local persistence.
+        <div class="about-grid">
+          <div class="about-portrait-card glass-panel tilt-card reveal">
+            <div class="about-img-wrap">
+              <img src="profile.jpg" alt="Portrait of Mugilarasan K" loading="lazy" width="440" height="489" />
+            </div>
+            <div class="about-quick-facts">
+              <div class="fact-item">
+                <span class="fact-k">DEGREE</span>
+                <span class="fact-v">B.E. Computer Science Engineering</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-k">INSTITUTION</span>
+                <span class="fact-v">AAMEC (Expected 2027)</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-k">LOCATION</span>
+                <span class="fact-v">Thanjavur, Tamil Nadu</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-k">LANGUAGES</span>
+                <span class="fact-v">English, Tamil</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content-col reveal">
+            <div class="glass-panel about-bio-panel">
+              <h3>Focused on Clean Backend Architecture &amp; Full-Stack Delivery</h3>
+              <p>
+                I am a Computer Science Engineering undergraduate (<strong>B.E., expected 2027</strong>) at <strong>Anjalai Ammal Mahalingam Engineering College (AAMEC)</strong> with a <strong>CGPA of 7.89/10</strong>, preparing for an entry-level <strong>Java Developer</strong> role.
               </p>
-              <div class="chip-row">
+              <p>
+                My academic and practical foundation centers on Java, object-oriented programming (classes, inheritance, encapsulation, polymorphism), data structures, exception handling, and SQL/MySQL. Through internships at <strong>Logirtha Technologies</strong> and <strong>Pan Tech</strong>, I gained hands-on experience in backend logic, database connectivity, query execution, and REST API integration.
+              </p>
+
+              <div class="stats-grid">
+                <div class="stat-box tilt-mini">
+                  <span class="stat-val" data-count="7.89" data-decimals="2">7.89</span>
+                  <span class="stat-unit">/ 10 CGPA</span>
+                  <span class="stat-lbl">B.E. CSE Academic Score</span>
+                </div>
+                <div class="stat-box tilt-mini">
+                  <span class="stat-val" data-count="2027" data-decimals="0">2027</span>
+                  <span class="stat-unit">CLASS</span>
+                  <span class="stat-lbl">Expected Graduation</span>
+                </div>
+                <div class="stat-box tilt-mini">
+                  <span class="stat-val" data-count="3" data-decimals="0">3</span>
+                  <span class="stat-unit">BUILDS</span>
+                  <span class="stat-lbl">Full Stack, Mobile &amp; AI</span>
+                </div>
+                <div class="stat-box tilt-mini">
+                  <span class="stat-val" data-count="2" data-decimals="0">2</span>
+                  <span class="stat-unit">VERIFIED</span>
+                  <span class="stat-lbl">Industry Internships</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS SECTION -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 // TECHNICAL SKILLS</span>
+          <h2 class="section-title">Languages, Frameworks &amp; Tools</h2>
+          <p class="section-sub">Core technologies applied across coursework, internships, and production-oriented projects.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Java -->
+          <article class="skill-card glass-panel tilt-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon icon-blue" aria-hidden="true">JV</div>
+              <div>
+                <h3>Java</h3>
+                <span class="skill-cat">Programming</span>
+              </div>
+              <span class="skill-level">Core Focus</span>
+            </div>
+            <p class="skill-note">OOP, Data Structures, Exception Handling, Problem Solving</p>
+            <div class="skill-meter" aria-label="Skill tier: Core Focus">
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg filled"></span>
+            </div>
+          </article>
+
+          <!-- JavaScript -->
+          <article class="skill-card glass-panel tilt-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon icon-purple" aria-hidden="true">JS</div>
+              <div>
+                <h3>JavaScript</h3>
+                <span class="skill-cat">Programming</span>
+              </div>
+              <span class="skill-level">Basics</span>
+            </div>
+            <p class="skill-note">DOM interactions, client-side logic, and browser APIs</p>
+            <div class="skill-meter" aria-label="Skill tier: Basics">
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg"></span>
+              <span class="meter-seg"></span>
+            </div>
+          </article>
+
+          <!-- HTML -->
+          <article class="skill-card glass-panel tilt-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon icon-blue" aria-hidden="true">H5</div>
+              <div>
+                <h3>HTML</h3>
+                <span class="skill-cat">Web Markup</span>
+              </div>
+              <span class="skill-level">Applied</span>
+            </div>
+            <p class="skill-note">Semantic page architecture, forms, and accessible markup</p>
+            <div class="skill-meter" aria-label="Skill tier: Applied">
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg"></span>
+            </div>
+          </article>
+
+          <!-- CSS -->
+          <article class="skill-card glass-panel tilt-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon icon-purple" aria-hidden="true">C3</div>
+              <div>
+                <h3>CSS</h3>
+                <span class="skill-cat">Styling</span>
+              </div>
+              <span class="skill-level">Applied</span>
+            </div>
+            <p class="skill-note">Responsive Grid/Flexbox layouts, animations, modern UI</p>
+            <div class="skill-meter" aria-label="Skill tier: Applied">
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg"></span>
+            </div>
+          </article>
+
+          <!-- SQL -->
+          <article class="skill-card glass-panel tilt-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon icon-blue" aria-hidden="true">SQL</div>
+              <div>
+                <h3>SQL</h3>
+                <span class="skill-cat">Databases</span>
+              </div>
+              <span class="skill-level">Core Focus</span>
+            </div>
+            <p class="skill-note">Relational queries, joins, schema modeling, and CRUD</p>
+            <div class="skill-meter" aria-label="Skill tier: Core Focus">
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg filled"></span>
+            </div>
+          </article>
+
+          <!-- MySQL -->
+          <article class="skill-card glass-panel tilt-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon icon-purple" aria-hidden="true">MY</div>
+              <div>
+                <h3>MySQL</h3>
+                <span class="skill-cat">Databases</span>
+              </div>
+              <span class="skill-level">Core Focus</span>
+            </div>
+            <p class="skill-note">11-table relational schemas, Workbench, backend connectivity</p>
+            <div class="skill-meter" aria-label="Skill tier: Core Focus">
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg filled"></span>
+              <span class="meter-seg filled"></span>
+            </div>
+          </article>
+
+          <!-- React Native -->
+          <article class="skill-card glass-panel tilt-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon icon-blue" aria-hidden="true">RN</div>
+              <div>
+                <h3>React Native</h3>
+                <span class="skill-cat">App Development</span>
+              </div>
+              <span class="skill-level">Project Stack</span>
+            </div>
+            <p class="skill-note">Android-focused Expo apps with role-based mobile workflows</p>
+          </article>
+
+          <!-- TypeScript -->
+          <article class="skill-card glass-panel tilt-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon icon-purple" aria-hidden="true">TS</div>
+              <div>
+                <h3>TypeScript</h3>
+                <span class="skill-cat">App Development</span>
+              </div>
+              <span class="skill-level">Project Stack</span>
+            </div>
+            <p class="skill-note">Type-safe mobile components and structured data models</p>
+          </article>
+
+          <!-- Firebase -->
+          <article class="skill-card glass-panel tilt-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon icon-blue" aria-hidden="true">FB</div>
+              <div>
+                <h3>Firebase</h3>
+                <span class="skill-cat">Cloud Backend</span>
+              </div>
+              <span class="skill-level">Project Stack</span>
+            </div>
+            <p class="skill-note">Cloud Firestore real-time sync and Firebase Authentication</p>
+          </article>
+
+          <!-- Flask -->
+          <article class="skill-card glass-panel tilt-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon icon-purple" aria-hidden="true">FL</div>
+              <div>
+                <h3>Flask</h3>
+                <span class="skill-cat">Backend Web</span>
+              </div>
+              <span class="skill-level">Project Stack</span>
+            </div>
+            <p class="skill-note">SQLAlchemy ORM, CSRF security, and multi-portal routing</p>
+          </article>
+
+          <!-- FastAPI -->
+          <article class="skill-card glass-panel tilt-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon icon-blue" aria-hidden="true">FA</div>
+              <div>
+                <h3>FastAPI</h3>
+                <span class="skill-cat">APIs &amp; AI</span>
+              </div>
+              <span class="skill-level">Project Stack</span>
+            </div>
+            <p class="skill-note">REST endpoints, GitHub diff parsing, static analysis</p>
+          </article>
+
+          <!-- Git -->
+          <article class="skill-card glass-panel tilt-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon icon-purple" aria-hidden="true">GT</div>
+              <div>
+                <h3>Git</h3>
+                <span class="skill-cat">Version Control</span>
+              </div>
+              <span class="skill-level">Workflow</span>
+            </div>
+            <p class="skill-note">Branching, commits, diff management, and clean history</p>
+          </article>
+
+          <!-- GitHub -->
+          <article class="skill-card glass-panel tilt-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon icon-blue" aria-hidden="true">GH</div>
+              <div>
+                <h3>GitHub</h3>
+                <span class="skill-cat">Collaboration</span>
+              </div>
+              <span class="skill-level">Workflow</span>
+            </div>
+            <p class="skill-note">Repository hosting, pull requests, REST APIs, Pages</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 // FEATURED PROJECTS</span>
+          <h2 class="section-title">Interactive 3D Project Showcase</h2>
+          <p class="section-sub">Hover to explore 3D tilt depth or inspect full engineering details.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: SafePaws AI -->
+          <article class="project-card glass-panel tilt-card reveal">
+            <div class="project-visual visual-safepaws" aria-hidden="true">
+              <div class="pv-topbar">
+                <span class="pv-pill">MOBILE &middot; ANDROID</span>
+                <span class="pv-meta">PUBLIC &middot; NGO &middot; VET &middot; ADMIN</span>
+              </div>
+              <div class="pv-phones">
+                <div class="pv-phone">
+                  <div class="pv-notch"></div>
+                  <div class="pv-map">
+                    <span class="pv-pin p1"></span>
+                    <span class="pv-pin p2"></span>
+                    <span class="pv-radar"></span>
+                  </div>
+                  <div class="pv-card-mini">
+                    <span class="pv-line w80"></span>
+                    <span class="pv-line w50"></span>
+                  </div>
+                </div>
+                <div class="pv-phone dark">
+                  <div class="pv-notch"></div>
+                  <div class="pv-qr"><span></span></div>
+                  <span class="pv-line w70"></span>
+                  <div class="pv-btn-mini">GPS Tag</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-index">01 / MOBILE APP</div>
+              <h3>SafePaws AI</h3>
+              <p class="project-desc">
+                Street Dog Conflict Prevention &amp; Animal Welfare App featuring role-based workflows, GPS-tagged incident reporting, and real-time rescue &amp; vaccination tracking.
+              </p>
+              <div class="tech-badges">
                 <span>React Native</span>
                 <span>Expo</span>
                 <span>TypeScript</span>
                 <span>Firebase</span>
-                <span>Cloud Firestore</span>
               </div>
-              <a href="https://github.com/mugil1004" target="_blank" rel="noopener noreferrer" class="read-more-link">
-                <span aria-hidden="true">&rarr;</span>
-                <span>View on GitHub</span>
-              </a>
-            </div>
-
-            <div class="zigzag-visual">
-              <div class="offset-frame card-offset">
-                <div class="frame-outline" aria-hidden="true"></div>
-                <div class="showcase-card showcase-mobile">
-                  <div class="sc-header">
-                    <span class="sc-badge">ANDROID &middot; EXPO</span>
-                    <span class="sc-status">PUBLIC &middot; NGO &middot; VET &middot; ADMIN</span>
-                  </div>
-                  <div class="sc-phone-pair">
-                    <div class="sc-phone">
-                      <div class="sc-phone-top"></div>
-                      <div class="sc-map">
-                        <span class="sc-pin p1"></span>
-                        <span class="sc-pin p2"></span>
-                        <span class="sc-pulse"></span>
-                      </div>
-                      <div class="sc-card-mini">
-                        <div class="sc-line w80"></div>
-                        <div class="sc-line w50"></div>
-                      </div>
-                    </div>
-                    <div class="sc-phone sc-phone-dark">
-                      <div class="sc-phone-top"></div>
-                      <div class="sc-qr-box">
-                        <div class="sc-qr-grid"></div>
-                      </div>
-                      <div class="sc-line w70"></div>
-                      <div class="sc-btn-mini">GPS Report</div>
-                    </div>
-                  </div>
-                </div>
+              <div class="project-actions">
+                <a href="https://github.com/mugil1004" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="btn-ico" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" class="btn btn-primary btn-sm project-detail-btn" data-project="safepaws">
+                  <span>View Details</span>
+                </button>
               </div>
             </div>
           </article>
 
-          <!-- Project 2: Influencer Connect (Mockup Left, Text Right) -->
-          <article class="zigzag-row reverse" data-category="web">
-            <div class="zigzag-visual">
-              <div class="offset-frame card-offset">
-                <div class="frame-outline" aria-hidden="true"></div>
-                <div class="showcase-card showcase-web">
-                  <div class="sc-browser">
-                    <div class="sc-browser-bar">
-                      <span></span><span></span><span></span>
-                      <span class="sc-url">influencer-connect &middot; 11-table MySQL</span>
-                    </div>
-                    <div class="sc-portals-row">
-                      <span>Admin</span>
-                      <span>Brand</span>
-                      <span>Influencer</span>
-                    </div>
-                    <div class="sc-chart-bars" aria-hidden="true">
-                      <span style="height: 45%"></span>
-                      <span style="height: 75%"></span>
-                      <span style="height: 60%"></span>
-                      <span style="height: 92%"></span>
-                      <span style="height: 68%"></span>
-                    </div>
-                    <div class="sc-file">
-                      <span class="sc-file-name">CSRF + Hash Auth &middot; Chart.js</span>
-                      <div class="sc-file-btns">
-                        <span>MySQL</span><span>FPDF2</span>
-                      </div>
-                    </div>
-                  </div>
+          <!-- Project 2: Influencer Connect -->
+          <article class="project-card glass-panel tilt-card reveal">
+            <div class="project-visual visual-influencer" aria-hidden="true">
+              <div class="pv-topbar">
+                <span class="pv-pill">FULL STACK WEB</span>
+                <span class="pv-meta">11-TABLE MYSQL</span>
+              </div>
+              <div class="pv-window">
+                <div class="pv-win-bar"><span></span><span></span><span></span></div>
+                <div class="pv-portals">
+                  <span>Admin</span>
+                  <span>Brand</span>
+                  <span>Influencer</span>
+                </div>
+                <div class="pv-bars">
+                  <span style="height: 44%"></span>
+                  <span style="height: 76%"></span>
+                  <span style="height: 62%"></span>
+                  <span style="height: 92%"></span>
+                  <span style="height: 70%"></span>
+                </div>
+                <div class="pv-win-foot">
+                  <span>CSRF + Password Hash</span>
+                  <span>FPDF2</span>
                 </div>
               </div>
             </div>
 
-            <div class="zigzag-text">
-              <span class="project-kicker">PROJECT 2 &middot; FULL STACK WEB</span>
-              <h3 class="project-title">Influencer Connect</h3>
-              <p class="project-sub">Brand Collaboration &amp; Influencer Marketing Platform</p>
+            <div class="project-body">
+              <div class="project-index">02 / WEB PLATFORM</div>
+              <h3>Influencer Connect</h3>
               <p class="project-desc">
-                Built a role-based web platform with separate Admin, Brand, and Influencer portals, supported by an 11-table MySQL relational schema. Implemented password hashing, CSRF protection, image uploads, and multi-filter creator marketplace discovery.
+                Brand Collaboration &amp; Influencer Marketing Platform with separate Admin, Brand, and Influencer portals powered by an 11-table MySQL relational schema.
               </p>
-              <div class="chip-row">
+              <div class="tech-badges">
                 <span>Flask</span>
                 <span>SQLAlchemy</span>
                 <span>MySQL</span>
                 <span>Bootstrap 5</span>
                 <span>Chart.js</span>
-                <span>FPDF2</span>
               </div>
-              <a href="https://github.com/mugil1004" target="_blank" rel="noopener noreferrer" class="read-more-link">
-                <span aria-hidden="true">&rarr;</span>
-                <span>View on GitHub</span>
-              </a>
+              <div class="project-actions">
+                <a href="https://github.com/mugil1004" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="btn-ico" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" class="btn btn-primary btn-sm project-detail-btn" data-project="influencer">
+                  <span>View Details</span>
+                </button>
+              </div>
             </div>
           </article>
 
-          <!-- Project 3: AI-Powered Code Review Assistant (Text Left, Mockup Right) -->
-          <article class="zigzag-row" data-category="web">
-            <div class="zigzag-text">
-              <span class="project-kicker">PROJECT 3 &middot; AI &amp; DEVTOOLS</span>
-              <h3 class="project-title">AI-Powered Code Review Assistant</h3>
-              <p class="project-sub">Automated Pull-Request Diff &amp; Static Security Analyzer</p>
+          <!-- Project 3: AI-Powered Code Review Assistant -->
+          <article class="project-card glass-panel tilt-card reveal">
+            <div class="project-visual visual-codereview" aria-hidden="true">
+              <div class="pv-topbar">
+                <span class="pv-pill">AI &amp; DEVTOOLS</span>
+                <span class="pv-meta">PR DIFF ANALYZER</span>
+              </div>
+              <div class="pv-window">
+                <div class="pv-win-bar"><span></span><span></span><span></span></div>
+                <div class="pv-diff-box">
+                  <div class="pv-diff add">+ cursor.execute(sql, (id,))</div>
+                  <div class="pv-diff warn">! Scan: SQLi / XSS / Secrets</div>
+                </div>
+                <div class="pv-win-foot">
+                  <span>Java &middot; TS &middot; Go &middot; Rust</span>
+                  <span>Static + AI</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-index">03 / DEVELOPER TOOLING</div>
+              <h3>AI-Powered Code Review Assistant</h3>
               <p class="project-desc">
-                Engineered a pull-request analyzer that parses GitHub diffs and combines AI-based code analysis with deterministic static checks. Designed checks for bugs, security issues (SQL injection, XSS, and hardcoded secrets), and coding-style violations across TypeScript/JavaScript, Go, Rust, and Java.
+                Automated Pull-Request Diff &amp; Static Security Analyzer combining GitHub diff parsing, AI code review, and deterministic checks for bugs and security risks.
               </p>
-              <div class="chip-row">
+              <div class="tech-badges">
                 <span>FastAPI</span>
                 <span>React</span>
                 <span>Tailwind CSS</span>
                 <span>GitHub REST API</span>
-                <span>Gemini/OpenAI</span>
                 <span>SQLite</span>
               </div>
-              <a href="https://github.com/mugil1004" target="_blank" rel="noopener noreferrer" class="read-more-link">
-                <span aria-hidden="true">&rarr;</span>
-                <span>View on GitHub</span>
-              </a>
-            </div>
-
-            <div class="zigzag-visual">
-              <div class="offset-frame card-offset">
-                <div class="frame-outline" aria-hidden="true"></div>
-                <div class="showcase-card showcase-web">
-                  <div class="sc-browser">
-                    <div class="sc-browser-bar">
-                      <span></span><span></span><span></span>
-                      <span class="sc-url">pr-analyzer &middot; FastAPI + React</span>
-                    </div>
-                    <div class="sc-diff-lines">
-                      <div class="sc-diff add">+ query = cursor.execute(sql, (id,))</div>
-                      <div class="sc-diff warn">! Check: SQLi / XSS / Secret scan</div>
-                    </div>
-                    <div class="sc-file">
-                      <span class="sc-file-name">Java &middot; TS &middot; Go &middot; Rust</span>
-                      <div class="sc-file-btns">
-                        <span>AST</span><span>AI</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <div class="project-actions">
+                <a href="https://github.com/mugil1004" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="btn-ico" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <button type="button" class="btn btn-primary btn-sm project-detail-btn" data-project="codereview">
+                  <span>View Details</span>
+                </button>
               </div>
             </div>
           </article>
@@ -276,253 +613,253 @@
       </div>
     </section>
 
-    <!-- SERVICES / CORE CAPABILITIES (2x2 Gradient-Border Cards) -->
-    <section class="section services-section" id="services">
+    <!-- EXPERIENCE SECTION (Animated Vertical Timeline) -->
+    <section class="section" id="experience">
       <div class="container">
-        <h2 class="sec-heading center">SERVICES</h2>
+        <div class="section-header reveal">
+          <span class="section-kicker">04 // INTERNSHIP EXPERIENCE</span>
+          <h2 class="section-title">Industry Internships &amp; Credentials</h2>
+        </div>
 
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="service-inner">
-              <div class="service-head">
-                <div class="service-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        <div class="timeline-wrap" id="timelineWrap">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress" id="timelineProgress"></div>
+          </div>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card glass-panel tilt-card">
+              <div class="tl-head">
+                <div>
+                  <span class="tl-date">24 Jun 2026 &ndash; 23 Jul 2026</span>
+                  <h3>Python Development Intern</h3>
+                  <p class="tl-company">Logirtha Technologies Private Limited &middot; Thanjavur (Hybrid)</p>
                 </div>
-                <h3>JAVA &amp; OOP DEVELOPMENT</h3>
+                <button type="button" class="btn btn-secondary btn-sm cert-trigger" data-cert="logirtha">
+                  <span>View Certificate</span>
+                </button>
               </div>
-              <p>
-                Writing structured, maintainable Java solutions grounded in object-oriented programming (encapsulation, inheritance, polymorphism), data structures, and exception handling.
-              </p>
+              <ul class="tl-bullets">
+                <li>Applied object-oriented programming concepts (classes, inheritance, encapsulation, and polymorphism), data structures, and exception handling to solve coding problems.</li>
+                <li>Learned database connectivity, query execution, and version control through mentor-guided projects.</li>
+              </ul>
+              <div class="tl-foot">
+                <span class="mono-id">CERT NO: LT2025IN0431</span>
+                <a href="https://logirtha.com/internship/verification/?id=LT2025IN0431" target="_blank" rel="noopener noreferrer" class="verify-inline">Verify Online &nearr;</a>
+              </div>
             </div>
           </article>
 
-          <article class="service-card">
-            <div class="service-inner">
-              <div class="service-head">
-                <div class="service-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card glass-panel tilt-card">
+              <div class="tl-head">
+                <div>
+                  <span class="tl-date">15 Jul 2025 &ndash; 29 Jul 2025</span>
+                  <h3>Full Stack Development Intern</h3>
+                  <p class="tl-company">Pan Tech (Pantech e Learning Pvt. Ltd.) &middot; Chennai</p>
                 </div>
-                <h3>SQL &amp; DATABASE DESIGN</h3>
+                <button type="button" class="btn btn-secondary btn-sm cert-trigger" data-cert="pantech">
+                  <span>View Certificate</span>
+                </button>
               </div>
-              <p>
-                Designing relational database schemas, executing structured SQL queries in MySQL Workbench, and managing application database connectivity for reliable CRUD workflows.
-              </p>
-            </div>
-          </article>
-
-          <article class="service-card">
-            <div class="service-inner">
-              <div class="service-head">
-                <div class="service-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-                </div>
-                <h3>MOBILE APP DEVELOPMENT</h3>
+              <ul class="tl-bullets">
+                <li>Gained hands-on exposure to front-end interfaces, back-end logic, and database integration.</li>
+                <li>Built and connected user-facing features with server-side APIs and data storage under mentor guidance.</li>
+              </ul>
+              <div class="tl-foot">
+                <span class="mono-id">CERT NO: PANCH26-INV00415</span>
               </div>
-              <p>
-                Building cross-platform Android and iOS interfaces with React Native (Expo) and TypeScript, backed by Firebase real-time sync, GIS location services, and REST APIs.
-              </p>
-            </div>
-          </article>
-
-          <article class="service-card">
-            <div class="service-inner">
-              <div class="service-head">
-                <div class="service-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                </div>
-                <h3>FULL STACK WEB DEV</h3>
-              </div>
-              <p>
-                Developing clean responsive web applications using HTML, CSS, and JavaScript connected to server-side REST APIs, with disciplined Git and GitHub version control.
-              </p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE & TECH STACK -->
-    <section class="section experience-section" id="experience">
+    <!-- EDUCATION SECTION -->
+    <section class="section" id="education">
       <div class="container">
-        <h2 class="sec-heading center">EXPERIENCE</h2>
-
-        <!-- Tech Stack Grid (Matches Reference Icon Matrix) -->
-        <div class="tech-icon-grid" aria-label="Technical Skills">
-          <div class="tech-tile">
-            <div class="tech-badge java">JV</div>
-            <span>Java</span>
-          </div>
-          <div class="tech-tile">
-            <div class="tech-badge sql">SQL</div>
-            <span>SQL / MySQL</span>
-          </div>
-          <div class="tech-tile">
-            <div class="tech-badge react">RN</div>
-            <span>React Native</span>
-          </div>
-          <div class="tech-tile">
-            <div class="tech-badge ts">TS</div>
-            <span>TypeScript</span>
-          </div>
-          <div class="tech-tile">
-            <div class="tech-badge fb">FB</div>
-            <span>Firebase</span>
-          </div>
-          <div class="tech-tile">
-            <div class="tech-badge py">FL</div>
-            <span>Flask</span>
-          </div>
-          <div class="tech-tile">
-            <div class="tech-badge html">FA</div>
-            <span>FastAPI</span>
-          </div>
-          <div class="tech-tile">
-            <div class="tech-badge css">RC</div>
-            <span>React</span>
-          </div>
-          <div class="tech-tile">
-            <div class="tech-badge js">JS</div>
-            <span>HTML / CSS / JS</span>
-          </div>
-          <div class="tech-tile">
-            <div class="tech-badge git">GT</div>
-            <span>Git &amp; GitHub</span>
-          </div>
+        <div class="section-header reveal">
+          <span class="section-kicker">05 // EDUCATION</span>
+          <h2 class="section-title">Academic Background</h2>
         </div>
 
-        <!-- Internships & Education + Certificates -->
-        <div class="exp-cards-grid">
-          <article class="exp-card">
-            <div class="exp-top">
-              <div>
-                <span class="exp-date">24 Jun 2026 &ndash; 23 Jul 2026</span>
-                <h3>Python Development Intern</h3>
-                <p class="exp-company">Logirtha Technologies Private Limited &middot; Thanjavur (Hybrid)</p>
-              </div>
-              <button type="button" class="btn btn-outline-cyan btn-sm cert-trigger" data-cert="logirtha">Certificate</button>
-            </div>
-            <ul class="exp-bullets">
-              <li>Applied object-oriented programming concepts (classes, inheritance, encapsulation, and polymorphism), data structures, and exception handling to solve coding problems.</li>
-              <li>Learned database connectivity, query execution, and version control through mentor-guided projects.</li>
-            </ul>
-            <div class="exp-meta-foot">CERT NO: LT2025IN0431</div>
-          </article>
+        <article class="education-card glass-panel tilt-card reveal">
+          <div class="edu-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+          </div>
 
-          <article class="exp-card">
-            <div class="exp-top">
+          <div class="edu-body">
+            <div class="edu-top">
               <div>
-                <span class="exp-date">15 Jul 2025 &ndash; 29 Jul 2025</span>
-                <h3>Full Stack Development Intern</h3>
-                <p class="exp-company">Pan Tech (Pantech e Learning Pvt. Ltd.) &middot; Chennai</p>
+                <h3>Bachelor of Engineering &mdash; Computer Science and Engineering</h3>
+                <p class="edu-college">Anjalai Ammal Mahalingam Engineering College (AAMEC)</p>
               </div>
-              <button type="button" class="btn btn-outline-cyan btn-sm cert-trigger" data-cert="pantech">Certificate</button>
+              <div class="edu-badges">
+                <span class="edu-pill accent">CGPA: 7.89/10</span>
+                <span class="edu-pill">Expected Graduation: 2027</span>
+              </div>
             </div>
-            <ul class="exp-bullets">
-              <li>Gained hands-on exposure to front-end interfaces, back-end logic, and database integration.</li>
-              <li>Built and connected user-facing features with server-side APIs and data storage under mentor guidance.</li>
-            </ul>
-            <div class="exp-meta-foot">CERT NO: PANCH26-INV00415</div>
-          </article>
+            <p class="edu-desc">
+              Focused on core computer science engineering coursework including Object-Oriented Programming, Data Structures, Database Management Systems (SQL/MySQL), and software development practices.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">06 // CONTACT</span>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-sub">Available for entry-level Java Developer roles, internships, and software engineering opportunities.</p>
         </div>
 
-        <!-- Education & Extra Skills Strip -->
-        <div class="edu-strip">
-          <div>
-            <span class="project-kicker">EDUCATION</span>
-            <h3>Bachelor of Engineering (B.E.) &ndash; Computer Science Engineering</h3>
-            <p>Anjalai Ammal Mahalingam Engineering College (AAMEC) &middot; CGPA: 7.89/10 &middot; Expected Graduation: 2027</p>
+        <div class="contact-grid">
+          <div class="contact-cards reveal">
+            <div class="c-card glass-panel">
+              <div class="c-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div class="c-meta">
+                <span class="c-label">EMAIL</span>
+                <a href="mailto:kmukilan885@gmail.com" class="c-val">kmukilan885@gmail.com</a>
+              </div>
+              <button type="button" class="btn btn-secondary btn-xs copy-trigger" data-copy="kmukilan885@gmail.com">Copy</button>
+            </div>
+
+            <div class="c-card glass-panel">
+              <div class="c-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              <div class="c-meta">
+                <span class="c-label">PHONE</span>
+                <a href="tel:+918270863478" class="c-val">+91 82708-63478</a>
+              </div>
+              <button type="button" class="btn btn-secondary btn-xs copy-trigger" data-copy="+918270863478">Copy</button>
+            </div>
+
+            <div class="c-card glass-panel">
+              <div class="c-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              </div>
+              <div class="c-meta">
+                <span class="c-label">LINKEDIN</span>
+                <a href="https://linkedin.com/in/mugilarasan-k-3256763a5" target="_blank" rel="noopener noreferrer" class="c-val">mugilarasan-k-3256763a5 &nearr;</a>
+              </div>
+            </div>
+
+            <div class="c-card glass-panel">
+              <div class="c-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              </div>
+              <div class="c-meta">
+                <span class="c-label">GITHUB</span>
+                <a href="https://github.com/mugil1004" target="_blank" rel="noopener noreferrer" class="c-val">github.com/mugil1004 &nearr;</a>
+              </div>
+            </div>
+
+            <div class="c-card glass-panel">
+              <div class="c-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <div class="c-meta">
+                <span class="c-label">LOCATION</span>
+                <span class="c-val">Thanjavur, Tamil Nadu, India</span>
+              </div>
+            </div>
           </div>
-          <div class="edu-extra">
-            <span><strong>Tools:</strong> VS Code, Git, GitHub</span>
-            <span><strong>Languages:</strong> English, Tamil</span>
-          </div>
+
+          <form class="contact-form glass-panel reveal" id="contactForm" novalidate>
+            <h3>Send a Message</h3>
+            <p class="form-sub">Have an opening or interview opportunity? Send a note directly.</p>
+
+            <div class="field-group">
+              <label for="cName">Name</label>
+              <input type="text" id="cName" name="name" placeholder="Your name" required />
+              <span class="field-err" id="errName" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="cEmail">Email</label>
+              <input type="email" id="cEmail" name="email" placeholder="you@company.com" required />
+              <span class="field-err" id="errEmail" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="cMessage">Message</label>
+              <textarea id="cMessage" name="message" rows="4" placeholder="Tell me about the role or project..." required></textarea>
+              <span class="field-err" id="errMessage" role="alert"></span>
+            </div>
+
+            <button type="submit" id="sendMsgBtn" class="btn btn-primary btn-block">
+              <span>Send Message</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-ico" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- CURVED GRADIENT CONTACT FOOTER (Matches Reference Bottom Band) -->
-  <footer class="contact-footer" id="contact">
-    <div class="footer-wave" aria-hidden="true">
-      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
-        <path d="M0,70 C360,0 1080,0 1440,70 L1440,70 L0,70 Z" fill="url(#footerWaveGrad)" />
-        <defs>
-          <linearGradient id="footerWaveGrad" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#38BDF8" />
-            <stop offset="1" stop-color="#6D28D9" />
-          </linearGradient>
-        </defs>
-      </svg>
-    </div>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-badge" aria-hidden="true">MK</span>
+          <span class="brand-name">MUGILARASAN K</span>
+        </a>
+        <p class="footer-note">B.E. Computer Science Engineering (&rsquo;27) &middot; Java &amp; Full Stack Developer</p>
+      </div>
 
-    <div class="footer-gradient-body">
-      <div class="container">
-        <h2 class="sec-heading center light">CONTACT</h2>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-        <div class="contact-grid">
-          <div class="contact-info">
-            <h3>Drop Me a Message</h3>
-            <p class="contact-intro">
-              Looking for an entry-level Java Developer or Software Engineering intern? Feel free to reach out directly via email, phone, or the message box.
-            </p>
-
-            <div class="contact-item">
-              <div class="c-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              </div>
-              <button type="button" class="c-text-btn copy-trigger" data-copy="+918270863478">+91 8270863478</button>
-            </div>
-
-            <div class="contact-item">
-              <div class="c-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-              </div>
-              <button type="button" class="c-text-btn copy-trigger" data-copy="kmukilan885@gmail.com">kmukilan885@gmail.com</button>
-            </div>
-
-            <div class="contact-item">
-              <div class="c-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              </div>
-              <span>Thanjavur, Tamil Nadu, India</span>
-            </div>
-          </div>
-
-          <form class="contact-form-card" id="contactForm" novalidate>
-            <div class="f-field">
-              <label for="cName" class="sr-only">Name</label>
-              <input type="text" id="cName" placeholder="Name" required />
-            </div>
-            <div class="f-field">
-              <label for="cEmail" class="sr-only">Email</label>
-              <input type="email" id="cEmail" placeholder="Email" required />
-            </div>
-            <div class="f-field">
-              <label for="cMessage" class="sr-only">Message</label>
-              <textarea id="cMessage" rows="4" placeholder="Message" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-dark-send">Send</button>
-          </form>
-        </div>
-
-        <div class="footer-bottom-bar">
-          <span class="footer-brand">MK</span>
-          <span class="footer-copy">&copy; <span id="currentYear"></span> Mugilarasan K. All rights reserved.</span>
-          <div class="footer-socials">
-            <a href="https://github.com/mugil1004" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-            <a href="https://linkedin.com/in/mugilarasan-k-3256763a5" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-            </a>
-            <a href="mailto:kmukilan885@gmail.com" aria-label="Email" title="Email">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-            </a>
-          </div>
-        </div>
+      <div class="footer-right">
+        <a href="https://github.com/mugil1004" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://linkedin.com/in/mugilarasan-k-3256763a5" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="mailto:kmukilan885@gmail.com">kmukilan885@gmail.com</a>
       </div>
     </div>
+    <div class="container footer-bottom">
+      <span>&copy; <span id="currentYear"></span> Mugilarasan K. All rights reserved.</span>
+    </div>
   </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-labelledby="pmTitle">
+    <div class="modal-box project-modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="pmTitle">Project Details</h3>
+          <span class="modal-sub" id="pmSubtitle"></span>
+        </div>
+        <div class="modal-actions">
+          <a id="pmGitHub" href="https://github.com/mugil1004" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub &nearr;</a>
+          <button class="close-modal-btn" id="closeProjectBtn" type="button" aria-label="Close project details">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body dark-modal-body">
+        <p id="pmDesc" class="pm-desc"></p>
+        <h4 class="pm-h4">Key Engineering Highlights</h4>
+        <ul id="pmBullets" class="pm-bullets"></ul>
+        <h4 class="pm-h4">Technologies Used</h4>
+        <div id="pmTags" class="tech-badges"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Resume Preview & Print Modal -->
   <div class="modal-backdrop" id="resumeModal" aria-hidden="true" role="dialog" aria-labelledby="resumeModalTitle">
@@ -533,8 +870,8 @@
           <span class="modal-sub">mugil1004.github.io/portfolio</span>
         </div>
         <div class="modal-actions">
-          <a href="Mugilarasan_K_Resume.pdf" download="Mugilarasan_K_Resume.pdf" class="btn btn-outline-cyan btn-sm">Download PDF</a>
-          <button class="btn btn-grad btn-sm" id="printResumeBtn" type="button">Print</button>
+          <a href="Mugilarasan_K_Resume.pdf" download="Mugilarasan_K_Resume.pdf" class="btn btn-secondary btn-sm">Download PDF</a>
+          <button class="btn btn-primary btn-sm" id="printResumeBtn" type="button">Print</button>
           <button class="close-modal-btn" id="closeResumeBtn" type="button" aria-label="Close resume modal">&times;</button>
         </div>
       </div>
@@ -545,19 +882,17 @@
           <div class="res-top-info">
             <h1 class="res-name">MUGILARASAN K</h1>
             <div class="res-contact-bar">
-              <span>Thanjavur, India</span>
+              <span>Thanjavur, Tamil Nadu</span>
               <span>|</span>
               <a href="mailto:kmukilan885@gmail.com">kmukilan885@gmail.com</a>
               <span>|</span>
-              <a href="tel:+918270863478">+91 8270863478</a>
+              <a href="tel:+918270863478">+91 82708-63478</a>
             </div>
             <div class="res-links-bar">
               <a href="https://github.com/mugil1004" target="_blank" rel="noopener noreferrer">github.com/mugil1004</a>
               <span>|</span>
               <a href="https://linkedin.com/in/mugilarasan-k-3256763a5" target="_blank" rel="noopener noreferrer">linkedin.com/in/mugilarasan-k-3256763a5</a>
-            </div>
-            <div class="res-links-bar">
-              <span class="res-port-label">Portfolio:</span>
+              <span>|</span>
               <a href="https://mugil1004.github.io/portfolio/" target="_blank" rel="noopener noreferrer">mugil1004.github.io/portfolio</a>
             </div>
           </div>
@@ -677,7 +1012,7 @@
           <span class="modal-sub" id="certModalSub">Certificate details</span>
         </div>
         <div class="modal-actions">
-          <a id="certVerifyLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-grad btn-sm" style="display: none;">Verify Online &nearr;</a>
+          <a id="certVerifyLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="display: none;">Verify Online &nearr;</a>
           <button class="close-modal-btn" id="closeCertBtn" type="button" aria-label="Close certificate modal">&times;</button>
         </div>
       </div>

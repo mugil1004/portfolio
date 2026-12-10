@@ -1,14 +1,13 @@
-# Mugilarasan K — Portfolio
+# Mugilarasan K — Interactive 3D Developer Portfolio
 
-Personal portfolio website for **Mugilarasan K** (B.E. Computer Science Engineering, Class of 2027), live at **[https://mugil1004.github.io/portfolio/](https://mugil1004.github.io/portfolio/)**.
+Personal 3D developer portfolio for **Mugilarasan K** (B.E. Computer Science Engineering, Class of 2027, CGPA 7.89/10), live at **[https://mugil1004.github.io/portfolio/](https://mugil1004.github.io/portfolio/)**.
 
-## Files
+## Highlights
 
-- `index.html` — Semantic HTML5 layout (Hero, Selected Projects, Internships, Skills & Education, Contact, and Resume Modal)
-- `style.css` — Editorial light/dark theme styling, responsive grid, wireframe project previews, and print stylesheet
-- `script.js` — Theme switcher, project category filtering, one-click clipboard copy, and resume preview/print modal
-- `profile.jpg` — Profile portrait
-- `Mugilarasan_K_Resume.pdf` — Downloadable resume PDF (includes portfolio link)
+- **Design System**: `#080B14` deep dark canvas, `#101827` surface, `#3B82F6` → `#8B5CF6` blue-violet accents, `Space Grotesk`, `Inter`, and `JetBrains Mono`.
+- **Interactive 3D Stage**: Canvas particle constellation, rotating 3D wireframe icosahedron, mouse parallax hero stage, and 3D tilt cards with hover glow (`prefers-reduced-motion` aware).
+- **Sections**: Hero, About, Technical Skills (13 skills), Featured Projects (SafePaws AI, Influencer Connect, AI-Powered Code Review Assistant) with View Details modal, Experience vertical timeline with Certificate Viewer modal, Education, and validated Contact form.
+- **Resume & Certificates**: Direct PDF download (`Mugilarasan_K_Resume.pdf`), printable Resume Preview modal, and Certificate Viewer modal (`cert-logirtha.png`, `cert-pantech.jpg`) with online verification link.
 
 ## Local Preview
 
@@ -17,4 +16,4 @@ Open `index.html` directly in your browser, or run:
 ```powershell
 python -m http.server 3000
 ```
-Then open `http://localhost:3000`.
+Then visit `http://localhost:3000`.
